@@ -1,25 +1,104 @@
 # SPDX-FileCopyrightText: 2026  Igalia S.L.
 # SPDX-License-Identifier: MIT
 
-from . import log, term
-from .features import available_features, get_feature
+from pathlib import Path
+
+from . import log, term, utils
+from .features import Feature, available_features, get_feature
+from .project import Project
 
 
-HELP_MSG = "Show feature information"
+HELP_MSG = "Manage project features"
 
-HELP_DESCRIPTION = """The feature command shows the information related to a Moonforge feature.
+HELP_DESCRIPTION = """The feature command manages Moonforge features.
 
-Each feature can be used in a Moonforge project at initialization time.
+It can show the list of available features, as well as the details of each
+feature.
+
+It also can add and remove features to and from an image.
+
+Examples:
+
+# List the available features
+moonforge feature list
+
+# Show the details of the rauc-simple feature
+moonforge feature info rauc-simple
+
+# Add the podman feature to the default image
+moonforge feature add podman
+
+# Remove the docker feature from the test image
+moonforge feature remove --image=test docker
+
+# Add the
 """  # noqa: E501
 
 
 def add_args(parser) -> None:
-    parser.add_argument("action", choices=["info", "list"], help="action to perform")
+    parser.add_argument("--image", metavar="NAME", help="The image to build")
+    parser.add_argument("--variable", metavar="KEY=VALUE", action="append",
+                        dest="variables", default=[], help="layer variables")
+    parser.add_argument("action", choices=["add", "info", "list", "remove"], help="action to perform")
     parser.add_argument("features", nargs="*", help="optional list of features to query", default=[])
 
 
 def run(options) -> int:
     match options.action:
+        case "add":
+            if len(options.features) == 0:
+                heading = term.heading("usage:")
+                command = term.command("moonforge")
+                option = term.option("feature")
+                print(f"{heading} {command} {option} add [--image=NAME] FEATURE ...")
+                return 1
+            project_path = Path.cwd()
+            project = Project.from_toml(project_path)
+            if options.image is None:
+                image = project.get_image(project.default_image)
+            else:
+                try:
+                    image = project.get_image(options.image)
+                except IndexError as err:
+                    log.error(f"{err}")
+            add_features: list[str] = [f.name for f in image.features]
+            add_features.extend(options.features)
+            utils.validate_features(add_features)
+            utils.validate_variables(options.variables, add_features)
+            for feat in options.features:
+                f = get_feature(feat)
+                image.add_feature(f)
+            for var in options.variables:
+                image.add_variable(var)
+            project.update_and_save()
+
+        case "remove":
+            if len(options.features) == 0:
+                heading = term.heading("usage:")
+                command = term.command("moonforge")
+                option = term.option("feature")
+                print(f"{heading} {command} {option} remove [--image=NAME] FEATURE ...")
+                return 1
+            project_path = Path.cwd()
+            project = Project.from_toml(project_path)
+            if options.image is None:
+                image = project.get_image(project.default_image)
+            else:
+                try:
+                    image = project.get_image(options.image)
+                except IndexError as err:
+                    log.error(f"{err}")
+            rm_features: list[str] = [f.name for f in image.features]
+            rm_features.extend(options.features)
+            utils.validate_features(rm_features)
+            utils.validate_variables(options.variables, rm_features)
+            for feat in options.features:
+                f = get_feature(feat)
+                image.remove_feature(f)
+            for var in options.variables:
+                image.remove_variable(var)
+            project.update_and_save()
+
         case "list":
             if len(options.features) != 0:
                 heading = term.heading("usage:")
@@ -36,6 +115,7 @@ def run(options) -> int:
                 pad = " ".ljust(max_name_len - len(f.name) + 1)
                 res.append(f"- {name}:{pad}{f.description}")
             print("\n".join(res))
+
         case "info":
             if len(options.features) == 0:
                 heading = term.heading("usage:")
@@ -43,14 +123,14 @@ def run(options) -> int:
                 option = term.option("feature")
                 print(f"{heading} {command} {option} info FEATURE ...")
                 return 1
-            features = []
+            info_features: list[Feature] = []
             for feat in options.features:
                 try:
                     f = get_feature(feat)
-                    features.append(f)
+                    info_features.append(f)
                 except IndexError as err:
                     log.error(f"{err}")
-            for feature in features:
+            for feature in info_features:
                 res = []
                 res.append(f"{term.heading('Feature:')} {term.bold(feature.name)}")
                 res.append("")
