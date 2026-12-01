@@ -21,13 +21,13 @@ RPI5_MACHINE = Machine(
         ),
         MachineFragment(
             section="meta-moonforge-distro",
-            weight=20,
+            weight=30,
             key="OVERLAYFS_ETC_DEVICE",
             value="/dev/mmcblk0p3",
         ),
         MachineFragment(
             section="meta-moonforge-distro",
-            weight=20,
+            weight=30,
             key="IMAGE_DATA_MIN_SIZE",
             value="4096M",
         ),
