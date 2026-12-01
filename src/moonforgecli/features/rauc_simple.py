@@ -45,7 +45,7 @@ RAUC_FEATURE = Feature(
                 ),
                 FeatureFragment(
                     section="meta-moonforge-distro",
-                    weight=20,
+                    weight=40,
                     key="OVERLAYFS_ETC_DEVICE",
                     value="/dev/mmcblk0p4",
                 ),
