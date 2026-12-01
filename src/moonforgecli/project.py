@@ -76,6 +76,36 @@ class Image:
                 log.warning(f"Invalid variable {var} in project.toml")
         return variables
 
+    def add_feature(self, feature: Feature):
+        if feature.name not in self._features:
+            self._features.append(feature.name)
+
+    def remove_feature(self, feature: Feature):
+        if feature.name in self._features:
+            self._features.remove(feature.name)
+        else:
+            raise ValueError(f"Feature {feature.name} is not set in {self.name}")
+
+    def add_variable(self, variable: str):
+        try:
+            key, value = variable.split("=", 1)
+            for var in self._variables:
+                var_key, var_value = var.split("=", 1)
+                if key == var_key and value != var_value:
+                    self._variables.remove(var)
+                    break
+            self._variables.append(variable)
+        except ValueError:
+            log.warning(f"Invalid variable {variable}")
+
+    def remove_variable(self, variable: str):
+        for var in self._variables:
+            key, value = var.split("=", 1)
+            if key == variable:
+                self._variables.remove(var)
+                return
+        raise ValueError(f"Variable {variable} is not set in {self.name}")
+
     def to_toml(self) -> list[str]:
         res = []
         res.append(f'name = "{self.name}"')
