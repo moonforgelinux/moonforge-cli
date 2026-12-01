@@ -25,8 +25,8 @@ moonforge feature list
 # Show the details of the rauc-simple feature
 moonforge feature info rauc-simple
 
-# Add the podman feature to the base image
-moonforge feature add --image=base podman
+# Add the podman feature to the default image
+moonforge feature add podman
 
 # Remove the docker feature from the test image
 moonforge feature remove --image=test docker
@@ -46,7 +46,7 @@ def add_args(parser) -> None:
 def run(options) -> int:
     match options.action:
         case "add":
-            if options.image is None or len(options.features) == 0:
+            if len(options.features) == 0:
                 heading = term.heading("usage:")
                 command = term.command("moonforge")
                 option = term.option("feature")
@@ -56,10 +56,13 @@ def run(options) -> int:
             utils.validate_variables(options.variables, options.features)
             project_path = Path.cwd()
             project = Project.from_toml(project_path)
-            try:
-                image = project.get_image(options.image)
-            except IndexError as err:
-                log.error(f"{err}")
+            if options.image is None:
+                image = project.get_image(project.default_image)
+            else:
+                try:
+                    image = project.get_image(options.image)
+                except IndexError as err:
+                    log.error(f"{err}")
             for feat in options.features:
                 f = get_feature(feat)
                 image.add_feature(f)
@@ -68,7 +71,7 @@ def run(options) -> int:
             project.update_and_save()
 
         case "remove":
-            if options.image is None or len(options.features) == 0:
+            if len(options.features) == 0:
                 heading = term.heading("usage:")
                 command = term.command("moonforge")
                 option = term.option("feature")
@@ -78,10 +81,13 @@ def run(options) -> int:
             utils.validate_variables(options.variables, options.features)
             project_path = Path.cwd()
             project = Project.from_toml(project_path)
-            try:
-                image = project.get_image(options.image)
-            except IndexError as err:
-                log.error(f"{err}")
+            if options.image is None:
+                image = project.get_image(project.default_image)
+            else:
+                try:
+                    image = project.get_image(options.image)
+                except IndexError as err:
+                    log.error(f"{err}")
             for feat in options.features:
                 f = get_feature(feat)
                 image.remove_feature(f)
