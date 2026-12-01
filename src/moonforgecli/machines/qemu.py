@@ -13,19 +13,19 @@ QEMU_MACHINE = Machine(
     local_conf=[
         MachineFragment(
             section="meta-moonforge-distro",
-            weight=20,
+            weight=30,
             key="OVERLAYFS_ETC_DEVICE",
             value="/dev/sda4",
         ),
         MachineFragment(
             section="meta-moonforge-distro",
-            weight=20,
+            weight=30,
             key="IMAGE_DATA_MIN_SIZE",
             value="4096M",
         ),
         MachineFragment(
             section="meta-moonforge-qemu",
-            weight=20,
+            weight=30,
             key="WKS_FILE",
             value="moonforge-image-base-qemux86-64.wks.in",
         ),
