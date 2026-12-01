@@ -50,10 +50,8 @@ def run(options) -> int:
                 heading = term.heading("usage:")
                 command = term.command("moonforge")
                 option = term.option("feature")
-                print(f"{heading} {command} {option} add --image=NAME FEATURE ...")
+                print(f"{heading} {command} {option} add [--image=NAME] FEATURE ...")
                 return 1
-            utils.validate_features(options.features)
-            utils.validate_variables(options.variables, options.features)
             project_path = Path.cwd()
             project = Project.from_toml(project_path)
             if options.image is None:
@@ -63,6 +61,10 @@ def run(options) -> int:
                     image = project.get_image(options.image)
                 except IndexError as err:
                     log.error(f"{err}")
+            features = [f.name for f in image.features]
+            features.extend(options.features)
+            utils.validate_features(features)
+            utils.validate_variables(options.variables, features)
             for feat in options.features:
                 f = get_feature(feat)
                 image.add_feature(f)
@@ -75,10 +77,8 @@ def run(options) -> int:
                 heading = term.heading("usage:")
                 command = term.command("moonforge")
                 option = term.option("feature")
-                print(f"{heading} {command} {option} remove --image=NAME FEATURE ...")
+                print(f"{heading} {command} {option} remove [--image=NAME] FEATURE ...")
                 return 1
-            utils.validate_features(options.features)
-            utils.validate_variables(options.variables, options.features)
             project_path = Path.cwd()
             project = Project.from_toml(project_path)
             if options.image is None:
@@ -88,6 +88,10 @@ def run(options) -> int:
                     image = project.get_image(options.image)
                 except IndexError as err:
                     log.error(f"{err}")
+            features = [f.name for f in image.features]
+            features.extend(options.features)
+            utils.validate_features(features)
+            utils.validate_variables(options.variables, features)
             for feat in options.features:
                 f = get_feature(feat)
                 image.remove_feature(f)
