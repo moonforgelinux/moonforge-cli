@@ -15,19 +15,19 @@ RPI5_MACHINE = Machine(
     local_conf=[
         MachineFragment(
             section="meta-moonforge-raspberrypi",
-            weight=30,
+            weight=40,
             key="WKS_FILE",
             value="moonforge-image-base-raspberrypi.wks.in",
         ),
         MachineFragment(
             section="meta-moonforge-distro",
-            weight=20,
+            weight=40,
             key="OVERLAYFS_ETC_DEVICE",
             value="/dev/mmcblk0p3",
         ),
         MachineFragment(
             section="meta-moonforge-distro",
-            weight=20,
+            weight=40,
             key="IMAGE_DATA_MIN_SIZE",
             value="4096M",
         ),
