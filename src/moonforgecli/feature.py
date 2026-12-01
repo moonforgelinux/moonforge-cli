@@ -4,7 +4,7 @@
 from pathlib import Path
 
 from . import log, term, utils
-from .features import available_features, get_feature
+from .features import Feature, available_features, get_feature
 from .project import Project
 
 
@@ -61,10 +61,10 @@ def run(options) -> int:
                     image = project.get_image(options.image)
                 except IndexError as err:
                     log.error(f"{err}")
-            features = [f.name for f in image.features]
-            features.extend(options.features)
-            utils.validate_features(features)
-            utils.validate_variables(options.variables, features)
+            add_features: list[str] = [f.name for f in image.features]
+            add_features.extend(options.features)
+            utils.validate_features(add_features)
+            utils.validate_variables(options.variables, add_features)
             for feat in options.features:
                 f = get_feature(feat)
                 image.add_feature(f)
@@ -88,10 +88,10 @@ def run(options) -> int:
                     image = project.get_image(options.image)
                 except IndexError as err:
                     log.error(f"{err}")
-            features = [f.name for f in image.features]
-            features.extend(options.features)
-            utils.validate_features(features)
-            utils.validate_variables(options.variables, features)
+            rm_features: list[str] = [f.name for f in image.features]
+            rm_features.extend(options.features)
+            utils.validate_features(rm_features)
+            utils.validate_variables(options.variables, rm_features)
             for feat in options.features:
                 f = get_feature(feat)
                 image.remove_feature(f)
@@ -115,6 +115,7 @@ def run(options) -> int:
                 pad = " ".ljust(max_name_len - len(f.name) + 1)
                 res.append(f"- {name}:{pad}{f.description}")
             print("\n".join(res))
+
         case "info":
             if len(options.features) == 0:
                 heading = term.heading("usage:")
@@ -122,14 +123,14 @@ def run(options) -> int:
                 option = term.option("feature")
                 print(f"{heading} {command} {option} info FEATURE ...")
                 return 1
-            features = []
+            info_features: list[Feature] = []
             for feat in options.features:
                 try:
                     f = get_feature(feat)
-                    features.append(f)
+                    info_features.append(f)
                 except IndexError as err:
                     log.error(f"{err}")
-            for feature in features:
+            for feature in info_features:
                 res = []
                 res.append(f"{term.heading('Feature:')} {term.bold(feature.name)}")
                 res.append("")
