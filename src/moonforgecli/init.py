@@ -141,12 +141,13 @@ def add_conf_dir(project: Project) -> None:
     with open(layer_conf_path, "w", encoding="utf-8") as f:
         f.write(LAYER_CONF_FORMAT.format(project_name=project_name, layer_name=layer_name))
 
-    log.info(f"Creating {project_name}.conf distro configuration for {project.name}")
-    os.makedirs(conf_path / "distro", exist_ok=True)
-    project_conf = f"{project_name}.conf"
-    project_conf_path = conf_path / "distro" / project_conf
-    with open(project_conf_path, "w", encoding="utf-8") as f:
-        f.write(PROJECT_CONF_FORMAT.format(project_name=project_name, layer_name=layer_name))
+    if not project.bare:
+        log.info(f"Creating {project_name}.conf distro configuration for {project.name}")
+        os.makedirs(conf_path / "distro", exist_ok=True)
+        project_conf = f"{project_name}.conf"
+        project_conf_path = conf_path / "distro" / project_conf
+        with open(project_conf_path, "w", encoding="utf-8") as f:
+            f.write(PROJECT_CONF_FORMAT.format(project_name=project_name, layer_name=layer_name))
 
     log.info(f"Creating image recipe for {project.name}")
     images_path = distro_path / "recipes-core" / "images"
@@ -228,6 +229,7 @@ def add_args(parser):
                         dest="variables", default=[], help="layer variables")
     parser.add_argument("--vcs", metavar="VCS", default="git", choices=["none", "git"],
                         help="initialize the project for the given version control (values: git, none)")
+    parser.add_argument("--bare", action="store_true", help="create a bare project")
     parser.add_argument("path", metavar="PATH", default=".",
                         help="the path of the project")
 
@@ -252,5 +254,6 @@ def run(options):
         features=options.features,
         variables=options.variables,
         vcs=options.vcs,
+        bare=options.bare,
     )
     return init_project(project)

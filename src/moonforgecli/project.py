@@ -32,6 +32,7 @@ MACHINE_META: dict[str, str] = {
 
 EDITIONS: dict[str, list[str]] = {
     "2026.1": [
+        "bare",
         "default_image",
         "name",
         "vcs",
@@ -102,6 +103,7 @@ class Project:
         self._name = kwargs.get("name")
         self._path = kwargs.get("path")
         self._vcs = kwargs.get("vcs", "none")
+        self._bare = kwargs.get("bare", False)
         self._images = kwargs.get("images", [])
         self._default_image = kwargs.get("default_image", IMAGE_DEFAULT)
 
@@ -138,6 +140,10 @@ class Project:
         return self._vcs
 
     @property
+    def bare(self) -> bool:
+        return self._bare
+
+    @property
     def edition(self) -> str:
         return self._edition
 
@@ -169,7 +175,8 @@ class Project:
             kf.add_include(repo=None, file="kas/include/repo/meta-moonforge.yml")
             kf.add_include(repo="meta-moonforge", file="kas/include/layer/meta-moonforge-distro.yml")
             kf.add_local_repo(name=f"{self.local_repo_name}", layers=[f"{self.local_repo_name}-distro"])
-            kf.set_distro(self._name)
+            if not self._bare:
+                kf.set_distro(self._name)
             kf.set_machine(img.machine)
             for feat in img.features:
                 kf.add_feature(feat)
@@ -232,6 +239,7 @@ class Project:
             f'name = "{self.name}"',
             f'default_image = "{self.default_image}"',
             f'vcs = "{self.vcs}"',
+            f'bare = {str(self.bare).lower()}',
         ]
         for img in self._images:
             res.extend(["", "[[images]]"])
