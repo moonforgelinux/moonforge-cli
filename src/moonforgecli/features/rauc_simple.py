@@ -25,6 +25,12 @@ RAUC_FEATURE = Feature(
             key="RAUC_FORCE_REBOOT_ON_UPDATE",
             value="1",
         ),
+        FeatureFragment(
+            section="meta-moonforge-rauc-update",
+            weight=40,
+            key="RAUC_DOWNLOAD_ON_UPDATE",
+            value="1",
+        ),
     ],
     machine_overrides={
         "local_conf": {
@@ -76,5 +82,10 @@ RAUC_FEATURE = Feature(
             description="The location of the RAUC update bundle",
             default="http://10.0.2.2:3333/LATEST.raucb",
         ),
+        FeatureVariable(
+            name="RAUC_DOWNLOAD_ON_UPDATE",
+            description="Download the update bundle, or stream it",
+            default="1",
+        )
     ],
 )
