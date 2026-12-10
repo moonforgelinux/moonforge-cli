@@ -31,7 +31,8 @@ moonforge feature add podman
 # Remove the docker feature from the test image
 moonforge feature remove --image=test docker
 
-# Add the
+# Update the RAUC_FORCE_REBOOT_ON_UPDATE variable of the rauc-simple feature
+moonforge feature update rauc-simple --variable=RAUC_FORCE_REBOOT_ON_UPDATE=0
 """  # noqa: E501
 
 
@@ -39,13 +40,13 @@ def add_args(parser) -> None:
     parser.add_argument("--image", metavar="NAME", help="The image to build")
     parser.add_argument("--variable", metavar="KEY=VALUE", action="append",
                         dest="variables", default=[], help="layer variables")
-    parser.add_argument("action", choices=["add", "info", "list", "remove"], help="action to perform")
+    parser.add_argument("action", choices=["add", "info", "list", "remove", "update"], help="action to perform")
     parser.add_argument("features", nargs="*", help="optional list of features to query", default=[])
 
 
 def run(options) -> int:
     match options.action:
-        case "add":
+        case "add" | "update":
             if len(options.features) == 0:
                 heading = term.heading("usage:")
                 command = term.command("moonforge")
@@ -67,7 +68,9 @@ def run(options) -> int:
             utils.validate_variables(options.variables, add_features)
             for feat in options.features:
                 f = get_feature(feat)
-                image.add_feature(f)
+                was_added = image.add_feature(f)
+                if not was_added and options.action == "add":
+                    log.info(f"Feature {f.name} already set in the project")
             for var in options.variables:
                 image.add_variable(var)
             project.update_and_save()
