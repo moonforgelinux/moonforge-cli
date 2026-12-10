@@ -77,9 +77,12 @@ class Image:
                 log.warning(f"Invalid variable {var} in project.toml")
         return variables
 
-    def add_feature(self, feature: Feature):
+    def add_feature(self, feature: Feature) -> bool:
         if feature.name not in self._features:
             self._features.append(feature.name)
+            return True
+        else:
+            return False
 
     def remove_feature(self, feature: Feature):
         if feature.name in self._features:
