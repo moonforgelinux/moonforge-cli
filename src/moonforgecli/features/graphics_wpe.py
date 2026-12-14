@@ -16,7 +16,7 @@ GRAPHICS_WPE_FEATURE = Feature(
     local_conf=[
         FeatureFragment(
             section="meta-moonforge-wpe",
-            weight=30,
+            weight=40,
             key="WPE_SIMPLE_LAUNCHER_URL",
             value="http://10.0.2.2:8080",
         ),
