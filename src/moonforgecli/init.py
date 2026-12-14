@@ -109,7 +109,7 @@ repos:
 
 META_MOONFORGE_URL = "https://github.com/moonforgelinux/meta-moonforge.git"
 
-META_MOONFORGE_COMMIT = "42b1aeefb1327785c48925e62719fa13d55c8e13"
+META_MOONFORGE_COMMIT = "21b8d73d4bc793544ec1e58a5419da6288123f47"
 
 META_MOONFORGE_BRANCH = "main"
 
