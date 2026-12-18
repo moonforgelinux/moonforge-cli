@@ -1,7 +1,7 @@
 [project]
 name = "moonforge-cli"
 description = "Command line tool for Moonforge Linux"
-version = "2026.2"
+version = "2026.3"
 
 authors = [
   { name = "Emmanuele Bassi", email = "ebassi@igalia.com" },
