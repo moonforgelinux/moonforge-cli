@@ -11,3 +11,7 @@ The type of changes listed are: *Added*, *Changed*, *Deprecated*, *Removed*,
 *Fixed*, and *Security*.
 
 ## [Unreleased]
+
+## 2026.1 [2026-12-18]
+
+- Initial release.
