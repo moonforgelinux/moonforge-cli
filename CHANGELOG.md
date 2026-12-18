@@ -12,6 +12,12 @@ The type of changes listed are: *Added*, *Changed*, *Deprecated*, *Removed*,
 
 ## [Unreleased]
 
+## 2026.2 [2026-12-18]
+
+### Changed
+
+- Fix project metadata.
+
 ## 2026.1 [2026-12-18]
 
 - Initial release.
