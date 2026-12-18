@@ -8,12 +8,12 @@ from pathlib import Path
 
 # Handle running uninstalled
 moonforge_bin = Path(sys.argv[0]).resolve()
-if (moonforge_bin.parent / 'src' / 'moonforgecli').is_dir():
-    sys.path.insert(0, str(moonforge_bin.parent / 'src'))
+if (moonforge_bin.parent / 'moonforge_cli').is_dir():
+    sys.path.insert(0, str(moonforge_bin.parent))
 
 
 if __name__ == '__main__':
-    from moonforgecli import moonforgemain
+    from moonforge_cli import moonforgemain
 
     """Main entry point. Instantiates the moonforge application and runs it."""
     if sys.version_info < (3, 10):  # pragma: no cover
