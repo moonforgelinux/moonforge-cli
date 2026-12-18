@@ -12,7 +12,7 @@ from . import log
 from . import build, config, feature, image, init, machine, shell
 
 
-VERSION = "2026.2"
+VERSION = "2026.3"
 
 
 @dataclass
