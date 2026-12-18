@@ -1,7 +1,7 @@
 [project]
-name = "moonforgecli"
+name = "moonforge-cli"
 description = "Command line tool for Moonforge Linux"
-version = "2026.1"
+version = "2026.2"
 
 authors = [
   { name = "Emmanuele Bassi", email = "ebassi@igalia.com" },
@@ -36,7 +36,7 @@ Homepage = "https://github.com/moonforgelinux/moonforge-cli"
 Issues = "https://github.com/moonforgelinux/moonforge-cli/issues"
 
 [project.scripts]
-moonforge = "moonforgecli:moonforgemain.main"
+moonforge = "moonforge_cli:moonforgemain.main"
 
 [build-system]
 requires = ["poetry-core>=1.0.0"]

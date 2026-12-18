@@ -30,7 +30,7 @@ jobs:
 
     - name: MyPy
       run: |
-        poetry run mypy src
+        poetry run mypy moonforge_cli
 
   lint-python-stable:
     runs-on: ubuntu-latest
@@ -55,4 +55,4 @@ jobs:
 
     - name: MyPy
       run: |
-        poetry run mypy src
+        poetry run mypy moonforge_cli
